@@ -1,0 +1,38 @@
+
+[
+  {
+    "id": "KB001",
+    "title": "SAML Authentication Failures",
+    "category": "Authentication / SSO",
+    "keywords": ["saml", "login", "certificate", "idp", "acs url", "signature"],
+    "guidance": "Check IdP and SP configuration, certificate validity, ACS URL, entity ID, clock synchronization and SAML response signature. Collect the authentication error and correlation ID."
+  },
+  {
+    "id": "KB002",
+    "title": "Database Connection Timeout",
+    "category": "Database",
+    "keywords": ["database", "sql", "timeout", "connection pool", "sqlstate", "deadlock"],
+    "guidance": "Check database availability, application-to-database connectivity, connection pool utilization, query duration, database load and DBA-side logs. Do not restart services without approval."
+  },
+  {
+    "id": "KB003",
+    "title": "REST API HTTP Errors",
+    "category": "API",
+    "keywords": ["api", "rest", "http", "endpoint", "postman", "json", "504"],
+    "guidance": "Capture request method, endpoint, response status, timestamp, request ID, headers and sanitized response body. Check authentication, payload validation and upstream dependencies."
+  },
+  {
+    "id": "KB004",
+    "title": "DNS and Network Connectivity",
+    "category": "Networking",
+    "keywords": ["dns", "tcp", "network", "firewall", "proxy", "port", "connection"],
+    "guidance": "Validate DNS resolution, destination IP, required port, TCP connectivity, proxy configuration and firewall rules. Compare connectivity from affected and unaffected environments."
+  },
+  {
+    "id": "KB005",
+    "title": "Application Exceptions",
+    "category": "Application",
+    "keywords": ["application", "exception", "crash", "500", "service", "error"],
+    "guidance": "Collect the timestamp, application version, affected functionality, stack trace or error ID, recent deployment information and related dependency failures."
+  }
+]
