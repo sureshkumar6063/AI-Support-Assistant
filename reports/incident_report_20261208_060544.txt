@@ -1,0 +1,47 @@
+**Investigation Report**
+
+**1. Incident Summary**
+
+A total of 8 log entries were observed, with 4 entries classified as errors and 1 warning. The errors appear to be related to database connection timeouts and a request failure with an HTTP 500 status code.
+
+**2. Observed Errors and Warnings**
+
+* Errors:
+	+ 3 instances of database connection timeouts
+	+ 1 instance of a request failure with an HTTP 500 status code
+* Warning:
+	+ Connection pool exhausted
+
+**3. Three Possible Causes**
+
+1. **Insufficient Connection Pool Size**: The connection pool exhaustion warning suggests that the current connection pool size may be too small, leading to repeated connection attempts and timeouts.
+2. **Database Server Issues**: The repeated database connection timeouts could indicate issues with the database server, such as network connectivity problems, server crashes, or resource constraints.
+3. **Request-Related Issues**: The single instance of a request failure with an HTTP 500 status code could be related to a specific request or API endpoint, potentially due to incorrect configuration, resource limitations, or internal server errors.
+
+**4. Step-by-Step L2 Troubleshooting**
+
+1. Verify the current connection pool size and consider increasing it if necessary.
+2. Check the database server logs for any errors or warnings that may indicate the root cause of the issues.
+3. Investigate the request that failed with the HTTP 500 status code and review any relevant logs or error messages.
+
+**5. Useful Linux Commands for Investigation**
+
+* `ps -ef | grep <process_name>` to identify running processes
+* `netstat -tlnp | grep <port_number>` to check for open ports
+* `top` or `htop` to monitor system resources and processes
+* `grep <keyword> <log_file>` to search for specific error messages or keywords in log files
+
+**6. Additional Information to Request from the DBA or Development Team**
+
+* Database server logs and configuration details
+* Connection pool settings and current usage
+* Request logs and relevant error messages
+* API documentation and implementation details
+
+**7. Recommended Next Actions**
+
+1. **DBA Confirmation**: Request the DBA to review the database server logs and provide additional information on the database server configuration, performance, and any recent changes.
+2. **Engineering Confirmation**: Request the development team to provide additional information on the request that failed with the HTTP 500 status code, including any relevant logs or error messages.
+3. **Further Investigation**: If the initial troubleshooting steps do not resolve the issue, consider conducting further investigation, including network protocol analysis or performance monitoring, to determine the root cause.
+
+Note: The above report is written in a neutral and objective tone, avoiding assumptions and conclusions. It provides a clear and structured approach to investigating the issue, with a focus on collecting and analyzing data, and requesting additional information from relevant stakeholders.

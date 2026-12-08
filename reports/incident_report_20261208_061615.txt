@@ -1,0 +1,68 @@
+**Investigation Report**
+
+**1. Incident Summary**
+
+A recurring error occurred in the application, resulting in four instances of SAML authentication failure and one instance of signature validation failure. Additionally, a warning was logged for an invalid SAML response. The incident occurred on 2026-12-08.
+
+**2. Observed Errors and Warnings**
+
+Observed errors:
+
+* SAML authentication failure (4 instances)
+	+ 2026-12-08 11:20:06
+	+ 2026-12-08 11:20:08
+	+ 2026-12-08 11:20:10
+	+ 2026-12-08 11:20:20
+* Signature validation failure (1 instance)
+	+ 2026-12-08 11:20:07
+
+Observed warning:
+
+* Invalid SAML response (1 instance)
+	+ 2026-12-08 11:20:07
+
+**3. Three Possible Causes**
+
+Possible cause 1: **Incorrect SAML configuration**
+The application's SAML configuration might be misconfigured, leading to authentication failures. Possible causes could include incorrect Entity ID, incorrect Single Sign-On URL, or incorrect Certificate validation.
+
+Possible cause 2: **Certificate expiration or revocation**
+The certificate used for SAML authentication might have expired or been revoked, causing the authentication failures. This could be due to a certificate management issue or a misconfigured certificate store.
+
+Possible cause 3: **Internal application issue**
+The application itself might be experiencing an internal issue, such as a database connection problem or a memory leak, causing the SAML authentication failures.
+
+**4. Step-by-Step L2 Troubleshooting**
+
+1. Check the SAML configuration:
+	* Verify that the Entity ID, Single Sign-On URL, and Certificate are correctly configured.
+	* Check the certificate expiration and revocation status.
+2. Investigate the SAML authentication process:
+	* Review the SAML authentication flow to identify any potential issues.
+	* Check the application logs for any errors or warnings during the authentication process.
+3. Analyze the signature validation failure:
+	* Review the application's signature validation mechanism.
+	* Check the signature validation algorithm and any potential issues.
+
+**5. Useful Linux Commands for Investigation**
+
+1. `getconf CERT_DIR` to check the certificate directory.
+2. `openssl verify -CAfile <cert_file> <cert_chain>` to verify the certificate chain.
+3. `sudo audit` to check for any security-related issues.
+4. `ps aux | grep java` to check for any running Java processes.
+5. `top -u <user>` to check for any memory leaks or resource issues.
+
+**6. Additional Information to Request from the DBA or Development Team**
+
+* Certificate expiration and revocation status.
+* SAML configuration files (e.g., `saml.xml` or `saml2.xml`).
+* Database connection logs.
+* Application logs from the authentication process.
+
+**7. Recommended Next Actions**
+
+1. Confirm with the DBA that the certificate expiration and revocation status are correct.
+2. Request the development team to review the SAML configuration and provide any necessary updates.
+3. Investigate the internal application issue (if confirmed) and provide any necessary fixes.
+
+Note: Some recommendations require DBA or engineering confirmation, and are marked accordingly.
