@@ -1,47 +1,68 @@
 
 # AI Support Assistant
 
-A local AI-powered application support investigation
-tool built using Python and Ollama.
+A local AI-powered L2 application support investigation
+assistant built using Python and Ollama.
 
 ## Features
 
 - Application log analysis
 - Error and warning detection
 - Recurring error identification
-- AI-powered incident investigation
-- L2 troubleshooting recommendations
-- Timestamped incident reports
+- Incident classification
+- Local knowledge base search
+- AI-powered ticket investigation
+- Preliminary RCA and customer response drafts
+- Timestamped investigation reports
 
 ## Technology Stack
 
 - Python
 - Ollama
 - Llama 3.2 3B
+- JSON
+- HTTP APIs
 - Git and GitHub
 
 ## Requirements
 
-- Python
+- Python 3.x
 - Ollama
 - Llama 3.2 3B model
 
 ## Setup
 
-Install Ollama and download the model:
+Download the model:
 
 ollama run llama3.2:3b
 
-Create a Python virtual environment:
+Create virtual environment:
 
 py -m venv .venv
+
+Run the ticket assistant:
+
+.\.venv\Scripts\python.exe ticket_assistant.py
 
 Run the log analyser:
 
 .\.venv\Scripts\python.exe log_analyzer.py
 
-## Project Safety
+## Project Structure
 
-This project uses fictional application logs.
-AI-generated findings are suggestions and require
-human verification before operational use.
+- app.py
+- log_analyzer.py
+- incident_classifier.py
+- knowledge_search.py
+- ticket_assistant.py
+- knowledge_base.json
+- sample_logs.txt
+- auth_logs.txt
+
+## Safety
+
+This project uses fictional support tickets and logs.
+
+AI-generated findings are preliminary recommendations.
+Human review is required before operational use.
+No production commands or database changes are executed.
